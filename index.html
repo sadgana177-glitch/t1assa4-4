@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#0f2447;--acc:#f5a623;--ok:#1b9e5a;--bad:#d64545;--card:rgba(255,255,255,.95)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Cairo,Tahoma,Arial,sans-serif;color:#fff;background-color:#071a3a;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%2378b4ff' stroke-opacity='.22' stroke-width='1.5'%3E%3Cpath d='M30 300 L130 300 L130 220 Z'/%3E%3Cpath d='M250 80 A50 50 0 0 1 300 130'/%3E%3Cpath d='M250 80 L250 130 L300 130'/%3E%3Ccircle cx='80' cy='90' r='34'/%3E%3Cpath d='M80 90 L114 90 M80 90 L56 66'/%3E%3C/g%3E%3Cg fill='%2378b4ff' fill-opacity='.22' font-family='serif' font-size='30'%3E%3Ctext x='170' y='60'%3E%CF%80%3C/text%3E%3Ctext x='290' y='250'%3E%E2%88%9A%3C/text%3E%3Ctext x='180' y='200'%3E%CE%A3%3C/text%3E%3Ctext x='20' y='190'%3Ex%C2%B2%3C/text%3E%3Ctext x='200' y='330'%3E%E2%88%A0%3C/text%3E%3Ctext x='300' y='340'%3E%E2%88%AB%3C/text%3E%3C/g%3E%3C/svg%3E"),
+repeating-linear-gradient(0deg,rgba(120,180,255,.09) 0 1px,transparent 1px 28px),
+repeating-linear-gradient(90deg,rgba(120,180,255,.09) 0 1px,transparent 1px 28px),
+linear-gradient(160deg,#0b2d63,#06142e);background-attachment:fixed}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0}
+.logo h1{margin:0;font-size:clamp(26px,6vw,40px);font-weight:800;text-shadow:0 2px 12px #000a}
+.logo h1 span{color:var(--acc)}
+.sub{text-align:center;margin:0 0 14px;font-size:18px;color:#cfe3ff}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #0006}
+.card h2,.card h3{margin:.2em 0 .5em}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--acc);color:#1b1200;cursor:pointer}
+.btn.alt{background:#e4ecfa;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=password]{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid #9db6dd;width:100%;max-width:340px;color:var(--ink);background:#fff}
+.gate{max-width:560px;margin:0 auto}
+.icons{display:grid;gap:10px;margin-top:14px}
+.ic{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;font-weight:700;backdrop-filter:blur(4px)}
+.ic i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none}
+.err{color:#ff9b9b;min-height:1.4em;font-weight:700}
+nav.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+nav.tabs .btn{min-width:150px;background:rgba(255,255,255,.15);color:#fff}
+nav.tabs .btn.on{background:var(--acc);color:#1b1200}
+.pill{display:inline-block;background:#e4ecfa;border-radius:999px;padding:4px 12px;margin:3px;font-weight:700}
+.formula{background:#fff7e0;border:2px dashed var(--acc);border-radius:12px;padding:10px;text-align:center;font-size:19px;font-weight:700}
+.l{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px;text-align:center}
+td,th{border:1px solid #9db6dd;padding:7px}th{background:#dbe8ff}
+td input{width:76px;max-width:100%;text-align:center;padding:5px;border-radius:8px}
+.good{background:#d8f5e5!important}.wrong{background:#fde0e0!important}
+.chart svg{width:100%;height:auto;display:block;border-radius:12px;background:#fff}
+.q{border:1px solid #cfdcf3;border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.q b{display:block;margin-bottom:6px}.ans{display:none;color:var(--ok);font-weight:800;margin-top:6px}.ans.show{display:block}
+label.o{display:inline-block;margin:3px 6px;padding:4px 10px;border:1px solid #9db6dd;border-radius:10px;cursor:pointer}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}
+.modal .card{max-width:420px;width:100%}
+.mt{text-align:center;margin:20px 0;font-size:14px}.mt a{color:#9cc8ff;cursor:pointer;text-decoration:underline}
+.sc{font-size:44px;font-weight:800;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#f5a623" stroke-width="3" stroke-linejoin="round"><path d="M6 46 L6 10 L42 46 Z"/><path d="M6 36h8M6 26h8M6 16h6M16 46v-8M26 46v-6M36 46v-4"/><circle cx="40" cy="14" r="8"/></svg><h1>مهندسة <span>الرياضيات</span></h1></div>
+
+<section id="gate" class="gate card" style="background:rgba(7,26,58,.72);color:#fff;border:1px solid rgba(255,255,255,.25)">
+<h2 style="text-align:center">🔒 أدخل كلمة السر للدخول</h2>
+<p class="sub" style="margin-bottom:8px">الصف التاسع ٤-٤ — المضلّع التكراري</p>
+<div style="text-align:center">
+<input type="password" id="pw" placeholder="كلمة السر" autocomplete="off">
+<p class="err" id="err"></p>
+<button class="btn" id="go">دخول</button>
+</div>
+<div class="icons">
+<a class="ic" target="_blank" rel="noopener" href="https://wa.me/96569943365"><i style="background:#25d366">💬</i>للاستفسارات اضغط هنا +٩٦٥٦٩٩٤٣٣٦٥</a>
+<a class="ic" target="_blank" rel="noopener" href="https://t.me/+pjyOcLAg1NY3ZTRk"><i style="background:#2aabee">✈️</i>الانضمام إلى التليجرام لمزيد من الملفات</a>
+<a class="ic" target="_blank" rel="noopener" href="https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&amp;utm_source=qr"><i style="background:linear-gradient(45deg,#f9a03c,#d6249f,#5b51d8)">📸</i>للمزيد من الاختبارات انضم إنستجرام</a>
+<a class="ic" target="_blank" rel="noopener" href="https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO"><i style="background:#128c7e">👥</i>الانضمام إلى مجتمع الواتساب</a>
+<a class="ic" target="_blank" rel="noopener" href="https://wa.me/201023083227"><i style="background:#075e54">📞</i>اضغط هنا للتواصل واتساب آخر</a>
+</div>
+<div class="mt"><a onclick="tp()">دخول المعلم</a></div>
+</section>
+
+<main id="app" hidden>
+<p class="sub"><b>الصف التاسع ٤-٤</b> — المضلّع التكراري (Polygon Frequency)</p>
+<nav class="tabs"><button class="btn on" id="b1">📘 شرح تفاعلي</button><button class="btn" id="b2">📝 الاختبار</button></nav>
+
+<section id="s1">
+<div class="card"><h2>ما هو المضلّع التكراري؟</h2>
+<p>هو تمثيل بياني نصل فيه بخطوط مستقيمة بين النقاط (مركز الفئة ، التكرار)، ويعبّر عن مقدار التغيّر في مجموعة من القِيَم.</p>
+<div class="formula">مركز الفئة = (الحدّ الأدنى للفئة + الحدّ الأعلى للفئة) ÷ ٢</div>
+<p><b>خطوات الرسم:</b> ١) أوجد مراكز الفئات ٢) مثّلها على المحور الأفقي ٣) عيّن النقاط (مركز الفئة ، التكرار) ٤) صِل بين النقاط بالمسطرة ٥) أضف نقطتين تكراراهما صفر في البداية والنهاية.</p></div>
+<div class="card"><h2>اختر مسألة وتفاعل معها</h2><div id="dtabs"></div><div id="ex"></div></div>
+</section>
+
+<section id="s2" hidden>
+<div class="card" id="t0"><h2>قبل أن تبدأ الاختبار</h2>
+<p>اكتب اسمك الثلاثي ثم أكّد الاسم. الأرقام تتغيّر في كل محاولة.</p>
+<input type="text" id="nm" placeholder="اسم الطالب (إجباري)" autocomplete="off">
+<p><label><input type="checkbox" id="cf"> أؤكد أن هذا اسمي الصحيح وأنني جاهز لبدء الاختبار</label></p>
+<button class="btn" id="st0" disabled>ابدأ الاختبار</button></div>
+<div id="t1" hidden></div>
+<div class="card" id="t2" hidden></div>
+</section>
+<div class="mt"><a onclick="tp()">⚙️ خيارات المعلم</a></div>
+</main>
+</div>
+
+<div class="modal" id="tm" hidden><div class="card">
+<h3>خيارات المعلم</h3>
+<div id="tl"><p>أدخل رمز المعلم:</p><input type="password" id="tc"><p><button class="btn" id="tg">دخول</button> <button class="btn alt" onclick="$('#tm').hidden=true">إغلاق</button></p></div>
+<div id="tp2" hidden><p>كلمة سر الطلاب الجديدة:</p><input type="text" id="np"><p>رمز المعلم (اختياري للتغيير):</p><input type="text" id="nt"><p><button class="btn" id="sv">حفظ ونشر</button> <button class="btn alt" onclick="$('#tm').hidden=true">إغلاق</button></p></div>
+<p id="tmsg" style="font-weight:700"></p>
+</div></div>
+<script type="application/json" id="st">{"pw":"math44","tp":"teacher2026"}</script>
+<script>
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const en=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،]/g,'.').trim();
+let ST={pw:'math44',tp:'teacher2026'};
+try{ST=JSON.parse($('#st').textContent)}catch(e){}
+/* ---- gate ---- */
+function unlock(){$('#gate').hidden=true;$('#app').hidden=false}
+try{if(sessionStorage.getItem('mp')&&en(sessionStorage.getItem('mp'))===en(ST.pw))unlock()}catch(e){}
+function tryPw(){if(en($('#pw').value)===en(ST.pw)){try{sessionStorage.setItem('mp',ST.pw)}catch(e){}unlock()}else $('#err').textContent='كلمة السر غير صحيحة'}
+$('#go').onclick=tryPw;$('#pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+/* ---- tabs ---- */
+$('#b1').onclick=()=>tab(1);$('#b2').onclick=()=>tab(2);
+function tab(n){$('#s1').hidden=n!=1;$('#s2').hidden=n!=2;$('#b1').classList.toggle('on',n==1);$('#b2').classList.toggle('on',n==2);scrollTo(0,0)}
+/* ---- helpers ---- */
+const cen=d=>d.f.map((_,i)=>d.s+d.w*i+d.w/2);
+const rg=(d,i)=>`<span class="l">${ar(d.s+d.w*i)} إلى أقل من ${ar(d.s+d.w*(i+1))}</span>`;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function chart(d,step){
+ const c=cen(d),n=c.length,xs=[c[0]-d.w,...c,c[n-1]+d.w],W=600,H=320,L=58,R=20,T=24,B=66;
+ const mx=Math.max(...d.f),sp=mx>24?5:mx>12?2:1,ym=Math.ceil((mx+1)/sp)*sp;
+ const X=v=>L+(v-xs[0])/(xs[n+1]-xs[0])*(W-L-R),Y=f=>H-B-f/ym*(H-T-B);
+ let o=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" font-family="Cairo,Tahoma,sans-serif" font-size="13">`;
+ for(let f=0;f<=ym;f+=sp)o+=`<line x1="${L}" x2="${W-R}" y1="${Y(f)}" y2="${Y(f)}" stroke="#d5e1f5"/><text x="${L-8}" y="${Y(f)+4}" text-anchor="end" fill="#0f2447">${ar(f)}</text>`;
+ xs.forEach((v,i)=>{if(i&&i<=n||step>=4)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="#d5e1f5" stroke-dasharray="3 4"/><text x="${X(v)}" y="${H-B+18}" text-anchor="middle" fill="${i&&i<=n?'#c26a00':'#888'}" font-weight="700">${ar(v)}</text>`});
+ o+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="#0f2447" stroke-width="2"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#0f2447" stroke-width="2"/>`;
+ o+=`<text x="${(L+W-R)/2}" y="${H-12}" text-anchor="middle" fill="#0f2447" font-weight="700">مراكز الفئات — ${d.xl}</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="#0f2447" font-weight="700">${d.yl}</text>`;
+ const P=c.map((v,i)=>[X(v),Y(d.f[i])]);
+ if(step>=4){o+=`<polyline points="${X(xs[0])},${Y(0)} ${P[0]}" fill="none" stroke="#d64545" stroke-width="3" stroke-dasharray="6 4"/><polyline points="${P[n-1]} ${X(xs[n+1])},${Y(0)}" fill="none" stroke="#d64545" stroke-width="3" stroke-dasharray="6 4"/>`;
+  [xs[0],xs[n+1]].forEach(v=>o+=`<circle cx="${X(v)}" cy="${Y(0)}" r="6" fill="#d64545"/>`)}
+ if(step>=3)o+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1769e0" stroke-width="3"/>`;
+ if(step>=2)P.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#1769e0"/><text x="${p[0]}" y="${p[1]-11}" text-anchor="middle" fill="#0f2447" font-weight="800">${ar(d.f[i])}</text>`);
+ return o+'</svg>'}
+/* ---- explanation ---- */
+const DS=[{n:'رواتب الموظفين',xl:'الرواتب الشهرية (بالدينار)',yl:'عدد الموظفين',s:120,w:100,f:[4,7,10,5,3]},
+{n:'مسافات سائقي الأجرة',xl:'المسافة بالكيلومتر',yl:'عدد السائقين',s:80,w:40,f:[5,8,14,20,15,9]},
+{n:'أعمار زوار المعرض',xl:'العمر بالسنوات',yl:'عدد الزوار',s:5,w:10,f:[6,11,18,13,8]}];
+const TH=[{n:'رواتب الموظفين',xl:'الرواتب الشهرية (بالدينار)',yl:'عدد الموظفين',w:[50,100],s:[100,150,200]},{n:'مسافات سائقي الأجرة',xl:'المسافة بالكيلومتر',yl:'عدد السائقين',w:[20,40,50],s:[60,80,100]},{n:'أطوال المتعلمين',xl:'الطول بالسنتيمتر',yl:'عدد المتعلمين',w:[10],s:[130,140,150]},{n:'أوزان المتعلمين',xl:'الوزن بالكيلوجرام',yl:'عدد المتعلمين',w:[10],s:[35,45,55]},{n:'درجات الحرارة',xl:'الدرجة المئوية',yl:'عدد الأيام',w:[10],s:[0,10,20]},{n:'أعمار الزوار',xl:'العمر بالسنوات',yl:'عدد الزوار',w:[6,10],s:[4,6,10]},{n:'أسعار الأجهزة الكهربائية',xl:'السعر بالدينار',yl:'عدد الأجهزة',w:[50,100],s:[0,50,100]}];
+function newP(){const t=pick(TH),n=pick([5,6,7]);let f;do{f=Array.from({length:n},()=>2+Math.floor(Math.random()*19))}while(f.filter(x=>x==Math.max(...f)).length>1||f.filter(x=>x==Math.min(...f)).length>1);
+ DS.splice(3);DS.push({n:'🎲 '+t.n+' (مسألة جديدة)',xl:t.xl,yl:t.yl,s:pick(t.s),w:pick(t.w),f});cur=3;stp=1;tabsRender();$('#ex').scrollIntoView({behavior:'smooth'})}
+let cur=0,stp=1;
+function tabsRender(){$('#dtabs').innerHTML=DS.map((d,i)=>`<button class="btn ${i==cur?'':'alt'}" onclick="cur=${i};stp=1;tabsRender()">${d.n}</button> `).join('')+'<button class="btn" style="background:#1b9e5a;color:#fff" onclick="newP()">🎲 ولّد مسألة جديدة</button>';exRender()}
+const SD=['١) الأرقام على المحور الأفقي هي مراكز الفئات.','٢) عيّن النقطة (مركز الفئة ، التكرار) لكل فئة.','٣) صِل بين النقاط على التوالي بالمسطرة.','٤) أضف النقطتين اللتين تكرارهما صفر (قبل أول مركز وبعد آخر مركز) ثم صِل.'];
+function qa(d){const c=cen(d),n=c.length,m=Math.max(...d.f),k=Math.min(...d.f),j=Math.floor(n/2);
+ return[['ماذا يُسمّى هذا التمثيل البياني؟','مضلّع تكراري'],['ما طول الفئة؟',ar(d.w)],['ما مجموع التكرارات (عدد القيم)؟',ar(sum(d.f))],['ما مركز الفئة الأكثر تكرارًا؟',ar(c[d.f.indexOf(m)])],['ما مركز الفئة الأقل تكرارًا؟',ar(c[d.f.indexOf(k)])],[`ما التكرار المقابل لمركز الفئة ${ar(c[j])}؟`,ar(d.f[j])],[`كم عدد القيم الأقل من ${ar(d.s+2*d.w)}؟`,ar(d.f[0]+d.f[1])],['ما الحدّ الأعلى للفئة الأخيرة؟',ar(d.s+n*d.w)],['ما النقطتان اللتان نضيفهما لإكمال المضلّع؟',`(${ar(c[0]-d.w)} ، ٠) و (${ar(c[n-1]+d.w)} ، ٠)`]]}
+function exRender(){const d=DS[cur],c=cen(d);
+ $('#ex').innerHTML=`<p><b>${d.n}:</b> أكمل مراكز الفئات في الجدول ثم اضغط «تحقق».</p>
+<div class="tw"><table><tr><th>الفئة</th>${d.f.map((_,i)=>`<td>${rg(d,i)}</td>`).join('')}</tr><tr><th>التكرار</th>${d.f.map(x=>`<td>${ar(x)}</td>`).join('')}</tr><tr><th>مركز الفئة</th>${c.map((_,i)=>`<td><input type="text" inputmode="decimal" data-i="${i}"></td>`).join('')}</tr></table></div>
+<p><button class="btn" id="chk">تحقق</button> <button class="btn alt" id="shw">أظهر الحل</button> <span id="hint" style="font-weight:700"></span></p>
+<div class="chart" id="ch"></div>
+<p id="sd" style="font-weight:700"></p>
+<p><button class="btn alt" id="pv">▶ السابق</button> <button class="btn" id="nx">◀ الخطوة التالية</button></p>
+<h3>أسئلة على المضلّع (اضغط لإظهار الإجابة)</h3>${qa(d).map(([q,a])=>`<div class="q"><b>${q}</b><button class="btn alt" onclick="this.nextElementSibling.classList.toggle('show')">إظهار الإجابة</button><div class="ans">${a}</div></div>`).join('')}`;
+ const paint=()=>{$('#ch').innerHTML=chart(d,stp);$('#sd').textContent=SD[stp-1]};paint();
+ $('#nx').onclick=()=>{stp=Math.min(4,stp+1);paint()};$('#pv').onclick=()=>{stp=Math.max(1,stp-1);paint()};
+ const ins=[...document.querySelectorAll('#ex td input')];
+ $('#chk').onclick=()=>{let ok=0;ins.forEach((e,i)=>{const g=Number(en(e.value))===c[i]&&e.value.trim()!=='';e.parentNode.className=g?'good':'wrong';ok+=g});$('#hint').textContent=ok==c.length?'🎉 أحسنت! كل المراكز صحيحة':`صحيح ${ar(ok)} من ${ar(c.length)} — راجع: (الحد الأدنى + الحد الأعلى) ÷ ٢`};
+ $('#shw').onclick=()=>{ins.forEach((e,i)=>{e.value=ar(c[i]);e.parentNode.className='good'});$('#hint').textContent=`مثال: (${ar(d.s)} + ${ar(d.s+d.w)}) ÷ ٢ = ${ar(c[0])}`}}
+/* ---- test ---- */
+let T,nm='';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function gen(){let f;const n=pick([5,6]);
+ do{f=Array.from({length:n},()=>2+Math.floor(Math.random()*19))}while(f.filter(x=>x==Math.max(...f)).length>1||f.filter(x=>x==Math.min(...f)).length>1);
+ const d={n:'',xl:'القيم',yl:'التكرار',s:pick([10,20,30,40,60,70]),w:pick([10,20,40,50]),f};
+ const c=cen(d),m=Math.max(...f),k=Math.min(...f),j=1+Math.floor(Math.random()*(n-2));
+ const mc=(q,right,wr)=>{const o=shuf([right,...wr]);return{q,t:'mc',o,a:o.indexOf(right),ans:right}};
+ const pt=v=>`(${ar(v)} ، ٠)`;
+ const Q=[mc('ماذا يُسمّى هذا التمثيل البياني؟','مضلّع تكراري',['مدرّج تكراري','قطاعات دائرية','أعمدة بيانية']),
+ {q:'ما طول الفئة؟',a:d.w},{q:'ما مركز الفئة الأولى؟',a:c[0]},{q:'ما مركز الفئة الأخيرة؟',a:c[n-1]},
+ {q:'ما مركز الفئة الأكثر تكرارًا؟',a:c[f.indexOf(m)]},{q:'ما مركز الفئة الأقل تكرارًا؟',a:c[f.indexOf(k)]},
+ {q:`ما التكرار المقابل لمركز الفئة ${ar(c[j])}؟`,a:f[j]},{q:`كم عدد القيم الأقل من ${ar(d.s+2*d.w)}؟`,a:f[0]+f[1]},
+ {q:'ما الحدّ الأعلى للفئة الأخيرة؟',a:d.s+n*d.w},
+ mc('ما النقطة الأولى التي نضيفها لإكمال المضلّع من جهة اليسار؟',pt(c[0]-d.w),[pt(c[0]),pt(c[0]+d.w),pt(c[0]-2*d.w)])];
+ Q.forEach(q=>{if(q.t!=='mc')q.t='num'});
+ return{d,Q}}
+function chk(){$('#st0').disabled=!($('#nm').value.trim().length>=3&&$('#cf').checked)}
+$('#nm').oninput=chk;$('#cf').onchange=chk;
+$('#st0').onclick=()=>{nm=$('#nm').value.trim();if(nm.length<3)return;T=gen();const{d,Q}=T;
+ $('#t0').hidden=true;$('#t2').hidden=true;$('#t1').hidden=false;
+ $('#t1').innerHTML=`<div class="card"><h2>اختبار المضلّع التكراري — الصف التاسع ٤-٤</h2><p>الطالب: <b id="who"></b></p>
+<div class="tw"><table><tr><th>الفئة</th>${d.f.map((_,i)=>`<td>${rg(d,i)}</td>`).join('')}</tr><tr><th>التكرار</th>${d.f.map(x=>`<td>${ar(x)}</td>`).join('')}</tr></table></div>
+<div class="chart" style="margin-top:10px">${chart(d,4)}</div>
+${Q.map((q,i)=>`<div class="q"><b>${ar(i+1)}) ${q.q}</b>${q.t=='mc'?q.o.map((o,k)=>`<label class="o"><input type="radio" name="q${i}" value="${k}"> ${o}</label>`).join(''):`<input type="text" inputmode="decimal" data-q="${i}" style="max-width:160px">`}</div>`).join('')}
+<button class="btn" id="fin">إنهاء الاختبار وعرض النتيجة</button></div>`;
+ $('#who').textContent=nm;scrollTo(0,0);
+ $('#fin').onclick=()=>{let sc=0,rows='';
+  Q.forEach((q,i)=>{let ok,given;
+   if(q.t=='mc'){const r=document.querySelector(`input[name=q${i}]:checked`);given=r?q.o[+r.value]:'—';ok=r&&+r.value===q.a}
+   else{const v=document.querySelector(`[data-q="${i}"]`).value;given=v.trim()||'—';ok=v.trim()!==''&&Number(en(v))===q.a}
+   sc+=ok?1:0;rows+=`<div class="q ${ok?'good':'wrong'}"><b>${ar(i+1)}) ${q.q}</b>${ok?'✔ إجابتك صحيحة':`✘ إجابتك: ${given}<br>الإجابة الصحيحة: <b>${q.t=='mc'?q.ans:ar(q.a)}</b>`}</div>`});
+  const msg=`نتيجة اختبار الصف التاسع ٤-٤ (المضلّع التكراري)\nالطالب: ${nm}\nالدرجة: ${ar(sc)} من ${ar(Q.length)}`;
+  $('#t1').hidden=true;$('#t2').hidden=false;
+  $('#t2').innerHTML=`<h2 style="text-align:center">نتيجتك</h2><p style="text-align:center"><b id="rn"></b></p><div class="sc">${ar(sc)} / ${ar(Q.length)}</div><p style="text-align:center;font-weight:700">${sc>=9?'🌟 ممتاز':sc>=7?'👏 جيد جدًا':sc>=5?'👍 جيد، راجع الشرح':'📘 راجع الشرح التفاعلي وأعد المحاولة'}</p>
+<p style="text-align:center"><a class="btn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block" href="https://wa.me/96569943365?text=${encodeURIComponent(msg)}">📤 إرسال نتيجتي للمعلم عبر واتساب</a> <button class="btn alt" id="again">إعادة الاختبار بأرقام جديدة</button></p>${rows}`;
+  $('#rn').textContent='الطالب: '+nm;scrollTo(0,0);
+  $('#again').onclick=()=>{$('#t2').hidden=true;$('#st0').click()}}};
+/* ---- teacher ---- */
+function tp(){$('#tm').hidden=false;$('#tl').hidden=false;$('#tp2').hidden=true;$('#tmsg').textContent='';$('#tc').value=''}
+$('#tg').onclick=()=>{if($('#tc').value.trim()===ST.tp){$('#tl').hidden=true;$('#tp2').hidden=false;$('#np').value=ST.pw;$('#nt').value=''}else $('#tmsg').textContent='الرمز غير صحيح'};
+$('#sv').onclick=async()=>{const np=$('#np').value.trim(),nt=$('#nt').value.trim();if(np.length<3){$('#tmsg').textContent='كلمة السر قصيرة';return}
+ const a=window.claude&&await claude.use('artifact');if(!a){$('#tmsg').textContent='الحفظ متاح فقط لصاحب الصفحة (المعلم) وهو مسجّل دخول في claude.ai';return}
+ const n={pw:np,tp:nt||ST.tp};
+ const html=SRC.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+JSON.stringify(n).replace(/</g,'\\u003c')+y);
+ try{$('#tmsg').textContent='جارٍ الحفظ...';await a.publish(html)}catch(e){$('#tmsg').textContent='تعذّر الحفظ: '+(e.code||e.message)}};
+tabsRender();
+</script>
+</body>
+</html>
